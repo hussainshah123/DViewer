@@ -45,8 +45,6 @@ export function SharePanel() {
   const app = useApp();
   const { hosting, settings, setSetting, identity } = app;
   const { a11y, bg } = useSystemGrants();
-  const [copied, setCopied] = useState(false);
-
   if (!hosting.available) {
     return null;
   }
@@ -71,39 +69,7 @@ export function SharePanel() {
 
   return (
     <View style={styles.wrap}>
-      <View style={styles.addressRow}>
-        <View style={{ flex: 1 }}>
-          <DrsText role="caption" color={palette.textMuted}>
-            Address
-          </DrsText>
-          <DrsText
-            role="hero"
-            color={palette.signal}
-            style={styles.address}
-            selectable
-          >
-            {address ? groupAddress(address) : '— — —'}
-          </DrsText>
-        </View>
-        {!!address && (
-          <Pressable
-            accessibilityLabel="Copy this phone's address"
-            hitSlop={8}
-            style={styles.copy}
-            onPress={() => {
-              Clipboard.setString(address);
-              setCopied(true);
-              setTimeout(() => setCopied(false), 1500);
-            }}
-          >
-            <DrsIcon
-              name={copied ? 'check' : 'copy'}
-              size={18}
-              color={copied ? palette.statusOnline : palette.textSecondary}
-            />
-          </Pressable>
-        )}
-      </View>
+      <AddressRow address={address} />
 
       <SettingSwitch
         title="Let computers connect"
@@ -181,6 +147,46 @@ export function SharePanel() {
             />
           )}
         </>
+      )}
+    </View>
+  );
+}
+
+// The address a viewer dials, large, with a copy button. Shared with the iPhone's BroadcastPanel.
+export function AddressRow({ address }: { address: string }) {
+  const [copied, setCopied] = useState(false);
+  return (
+    <View style={styles.addressRow}>
+      <View style={{ flex: 1 }}>
+        <DrsText role="caption" color={palette.textMuted}>
+          Address
+        </DrsText>
+        <DrsText
+          role="hero"
+          color={palette.signal}
+          style={styles.address}
+          selectable
+        >
+          {address ? groupAddress(address) : '— — —'}
+        </DrsText>
+      </View>
+      {!!address && (
+        <Pressable
+          accessibilityLabel="Copy this phone's address"
+          hitSlop={8}
+          style={styles.copy}
+          onPress={() => {
+            Clipboard.setString(address);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 1500);
+          }}
+        >
+          <DrsIcon
+            name={copied ? 'check' : 'copy'}
+            size={18}
+            color={copied ? palette.statusOnline : palette.textSecondary}
+          />
+        </Pressable>
       )}
     </View>
   );

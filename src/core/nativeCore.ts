@@ -34,6 +34,7 @@ interface DrsNativeModule {
   scroll(session: string, dx: number, dy: number): void;
   key(session: string, usage: number, down: boolean): void;
   typeText(session: string, text: string): void;
+  broadcastConfigure?(server: string, serverName: string, ice: string[], allowRelay: boolean): void;
   hostEnable(offerControl: boolean, server: string, serverName: string, ice: string[], allowRelay: boolean): void;
   hostDisable(): void;
   hostState(): string;
@@ -150,6 +151,14 @@ class NativeCore implements DrsCore {
   configure(network: NetworkSettings) {
     const changed = JSON.stringify(network) !== JSON.stringify(this.network);
     this.network = { ...network };
+    // The iPhone's broadcast extension reads these when a broadcast starts; it has no other way to
+    // learn the rendezvous server.
+    this.mod.broadcastConfigure?.(
+      network.rendezvousServer.trim(),
+      network.rendezvousServerName.trim(),
+      iceList(network),
+      network.allowRelay,
+    );
     if (changed) {
       this.probe();
     }

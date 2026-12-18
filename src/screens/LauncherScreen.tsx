@@ -1,7 +1,8 @@
 import React, { useRef, useState } from 'react';
 import { FadeIn } from '../components/FadeIn';
 import { SharePanel } from '../components/SharePanel';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { BroadcastPanel } from '../components/BroadcastPanel';
+import { Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { AddressField } from '../components/AddressField';
 import { DrsText } from '../components/DrsText';
 import { GlowPanel } from '../components/GlowPanel';
@@ -73,6 +74,8 @@ export function LauncherScreen({
             </View>
             {app.hosting.available ? (
               <SharePanel />
+            ) : Platform.OS === 'ios' ? (
+              <BroadcastPanel />
             ) : (
               <DrsText role="caption" color={palette.textSecondary}>
                 This phone sees and controls other machines • End-to-end
