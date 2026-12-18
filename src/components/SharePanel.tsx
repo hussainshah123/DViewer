@@ -63,7 +63,7 @@ export function SharePanel() {
     : hosting.listening
     ? {
         state: 'online',
-        label: 'Waiting for a computer to ask — also in the background',
+        label: 'Ready',
       }
     : hosting.enabled
     ? { state: 'away', label: 'Starting…' }
@@ -73,8 +73,8 @@ export function SharePanel() {
     <View style={styles.wrap}>
       <View style={styles.addressRow}>
         <View style={{ flex: 1 }}>
-          <DrsText role="label" color={palette.textMuted}>
-            THIS PHONE'S ADDRESS
+          <DrsText role="caption" color={palette.textMuted}>
+            Address
           </DrsText>
           <DrsText
             role="hero"
@@ -106,8 +106,8 @@ export function SharePanel() {
       </View>
 
       <SettingSwitch
-        title="Let computers connect to this phone"
-        description="Keeps listening in the background. Each request asks you first, and Android asks again before your screen is shared."
+        title="Let computers connect"
+        description="Every request asks you first."
         value={hosting.enabled}
         onChange={v => app.setSharing(v, settings.offerControl)}
       />
@@ -116,7 +116,7 @@ export function SharePanel() {
         <>
           <SettingSwitch
             title="Allow control"
-            description="Tap, swipe and type from the computer. You still choose for each session."
+            description="Tap, swipe and type remotely."
             value={settings.offerControl}
             onChange={v => {
               setSetting('offerControl', v);
@@ -144,23 +144,11 @@ export function SharePanel() {
           )}
 
           {/* What Android needs granted for this to keep working when the app is closed. */}
-          {(!bg.battery ||
-            !bg.overlay ||
-            !bg.notifications ||
-            (settings.offerControl && !a11y)) && (
-            <DrsText
-              role="label"
-              color={palette.textMuted}
-              style={{ marginTop: space.xs }}
-            >
-              FOR THE BACKGROUND
-            </DrsText>
-          )}
           {!bg.battery && (
             <Grant
               icon="power"
               tone={palette.statusAway}
-              text="Let DViewer run without battery limits, or Android may stop it while the screen is off."
+              text="Remove battery limits"
               action="Allow"
               onPress={() => core.requestBatteryExemption()}
             />
@@ -169,7 +157,7 @@ export function SharePanel() {
             <Grant
               icon="tiles"
               tone={palette.statusAway}
-              text="Allow “display over other apps”, so a request can open on screen when DViewer is closed."
+              text="Allow display over apps"
               action="Allow"
               onPress={() => core.openOverlaySettings()}
             />
@@ -178,7 +166,7 @@ export function SharePanel() {
             <Grant
               icon="dot"
               tone={palette.statusAway}
-              text="Allow notifications — requests and the sharing indicator arrive there."
+              text="Allow notifications"
               action="Allow"
               onPress={() => app.setSharing(true, settings.offerControl)}
             />
@@ -187,7 +175,7 @@ export function SharePanel() {
             <Grant
               icon="shield"
               tone={palette.statusAway}
-              text="Control needs DViewer switched on in Accessibility settings. Until then computers can only watch."
+              text="Turn on Accessibility for control"
               action="Open"
               onPress={() => core.openAccessibilitySettings()}
             />
@@ -217,7 +205,12 @@ function Grant({
       <DrsText role="caption" color={palette.textSecondary} style={{ flex: 1 }}>
         {text}
       </DrsText>
-      <DrsButton text={action} variant="outline" onPress={onPress} />
+      <DrsButton
+        text={action}
+        variant="outline"
+        onPress={onPress}
+        style={styles.action}
+      />
     </View>
   );
 }
@@ -230,8 +223,6 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: radius.button,
-    borderWidth: 1,
-    borderColor: palette.hairline,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -239,11 +230,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: space.sm,
-    padding: space.md,
-    borderRadius: radius.card,
-    borderWidth: 1,
-    borderColor: palette.hairline,
-    backgroundColor: palette.field,
+    paddingVertical: space.xs,
   },
+  action: { borderWidth: 0 },
   statusRow: { paddingVertical: space.xs },
 });

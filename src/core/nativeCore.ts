@@ -1,4 +1,5 @@
-// The real engine: the desktop app's C++ core (libdrsviewer.so) through the DrsCore native module.
+// The real engine: the desktop app's C++ core through the DrsCore native module — libdrsviewer.so
+// on Android, DrsCore.xcframework on iOS.
 // This file only translates — the session, the handshake, consent and the transport all live in
 // native code, exactly as they do on the desktop.
 
@@ -45,8 +46,11 @@ interface DrsNativeModule {
   openOverlaySettings(): void;
 }
 
+// Sharing this phone needs MediaProjection and an AccessibilityService: Android only. iOS lets no
+// app share the whole screen or control other apps, so an iPhone is a viewer and the UI hides the
+// sharing half.
 const IDLE_HOSTING: HostingState = {
-  available: true,
+  available: Platform.OS === 'android',
   enabled: false,
   listening: false,
   pendingRequest: false,
@@ -390,7 +394,7 @@ class NativeCore implements DrsCore {
 
 export function makeNativeCore(): DrsCore | null {
   const mod = NativeModules.DrsCore as DrsNativeModule | undefined;
-  if (Platform.OS !== 'android' || !mod) {
+  if ((Platform.OS !== 'android' && Platform.OS !== 'ios') || !mod) {
     return null;
   }
   return new NativeCore(mod);

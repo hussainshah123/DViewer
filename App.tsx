@@ -14,13 +14,14 @@ import {
   StatusBar,
   StyleSheet,
   View,
+  useWindowDimensions,
 } from 'react-native';
 import {
   SafeAreaProvider,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
-import { Backdrop } from './src/components/Backdrop';
 import { Header, type Screen } from './src/components/Header';
+import { NetworkBackdrop } from './src/components/NetworkBackdrop';
 import { SharingBar } from './src/components/SharingBar';
 import { LauncherScreen } from './src/screens/LauncherScreen';
 import { SessionScreen } from './src/screens/SessionScreen';
@@ -41,6 +42,7 @@ export default function App() {
 
 function Shell() {
   const app = useApp();
+  const win = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const [screen, setScreen] = useState<Screen>({ kind: 'launcher' });
 
@@ -78,7 +80,19 @@ function Shell() {
 
   return (
     <View style={[styles.root, { paddingTop: live ? 0 : insets.top }]}>
-      {!live && <Backdrop />}
+      {!live && (
+        <View
+          pointerEvents="none"
+          importantForAccessibility="no-hide-descendants"
+          style={styles.radar}
+        >
+          <NetworkBackdrop
+            width={win.width}
+            height={win.height}
+            active={app.discovery.listening || app.hosting.listening}
+          />
+        </View>
+      )}
       <SharingBar />
       {!live && (
         <Header
@@ -126,4 +140,13 @@ function Shell() {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: palette.canvas },
+  // Behind everything, faint, so it reads as atmosphere and never competes with the cards.
+  radar: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    opacity: 0.7,
+  },
 });

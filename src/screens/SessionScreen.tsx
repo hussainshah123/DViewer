@@ -1,4 +1,10 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import {
   Animated,
   PanResponder,
@@ -11,7 +17,14 @@ import {
   type LayoutRectangle,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Circle, Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
+import Svg, {
+  Circle,
+  Defs,
+  LinearGradient,
+  Path,
+  Rect,
+  Stop,
+} from 'react-native-svg';
 import { core } from '../core';
 import type { SessionSnapshot } from '../core/types';
 import { ConnectLink } from '../components/ConnectLink';
@@ -23,7 +36,15 @@ import { GlowPanel } from '../components/GlowPanel';
 import { SegmentedSwitch } from '../components/SegmentedSwitch';
 import { StatusDot } from '../components/StatusDot';
 import { useApp, type Scaling } from '../state/AppState';
-import { groupAddress, metrics, motion, palette, radius, space, tiles } from '../theme/theme';
+import {
+  groupAddress,
+  metrics,
+  motion,
+  palette,
+  radius,
+  space,
+  tiles,
+} from '../theme/theme';
 
 // SessionScreen.qml for a phone. Before the session is live: the connecting card (ConnectLink, the
 // Find / Connect / Secure / Approval tracker, the desktop's exact state texts). Once live: the
@@ -68,14 +89,21 @@ export function SessionScreen({
 // Before live
 // ------------------------------------------------------------------------------------------------
 
-function ConnectingCard({ session, onClose }: { session: SessionSnapshot; onClose: () => void }) {
+function ConnectingCard({
+  session,
+  onClose,
+}: {
+  session: SessionSnapshot;
+  onClose: () => void;
+}) {
   const ended = session.phase === 'ended' || session.phase === 'failed';
   const step = STEP[session.phase] ?? -1;
   const body =
     session.phase === 'awaitingConsent'
       ? 'The person at the other computer has to accept before the session starts.'
       : ended
-      ? session.reason ?? 'You can close this tab, or connect again from the home screen.'
+      ? session.reason ??
+        'You can close this tab, or connect again from the home screen.'
       : '';
   return (
     <View style={styles.connectWrap}>
@@ -88,7 +116,12 @@ function ConnectingCard({ session, onClose }: { session: SessionSnapshot; onClos
         <DrsText
           role="hero"
           style={styles.center}
-          color={session.phase === 'failed' ? palette.statusError : palette.textPrimary}>
+          color={
+            session.phase === 'failed'
+              ? palette.statusError
+              : palette.textPrimary
+          }
+        >
           {STATE_TEXT[session.phase] + (ended ? '' : '…')}
         </DrsText>
         <View style={styles.who}>
@@ -96,11 +129,17 @@ function ConnectingCard({ session, onClose }: { session: SessionSnapshot; onClos
             Partner
           </DrsText>
           <DrsText role="mono" color={palette.signal} style={{ fontSize: 16 }}>
-            {/^\d{10}$/.test(session.target) ? groupAddress(session.target) : session.target}
+            {/^\d{10}$/.test(session.target)
+              ? groupAddress(session.target)
+              : session.target}
           </DrsText>
         </View>
         {!!body && (
-          <DrsText role="body" color={palette.textSecondary} style={styles.center}>
+          <DrsText
+            role="body"
+            color={palette.textSecondary}
+            style={styles.center}
+          >
             {body}
           </DrsText>
         )}
@@ -111,14 +150,21 @@ function ConnectingCard({ session, onClose }: { session: SessionSnapshot; onClos
               <DrsText role="eyebrow" color={palette.textSecondary}>
                 Their fingerprint
               </DrsText>
-              <DrsText role="mono" color={palette.signal} style={{ fontSize: 16 }}>
+              <DrsText
+                role="mono"
+                color={palette.signal}
+                style={{ fontSize: 16 }}
+              >
                 {session.fingerprint}
               </DrsText>
             </View>
           </View>
         )}
         {!ended && (
-          <View style={styles.tracker} accessibilityLabel={`Step ${step + 1} of 4: ${STEPS[step] ?? ''}`}>
+          <View
+            style={styles.tracker}
+            accessibilityLabel={`Step ${step + 1} of 4: ${STEPS[step] ?? ''}`}
+          >
             {STEPS.map((label, i) => {
               const done = i < step;
               const cur = i === step;
@@ -128,20 +174,50 @@ function ConnectingCard({ session, onClose }: { session: SessionSnapshot; onClos
                     <View
                       style={[
                         styles.stepDot,
-                        done && { backgroundColor: palette.signalFaint, borderColor: palette.signal },
-                        cur && { backgroundColor: palette.accentWash, borderColor: palette.accent },
-                      ]}>
-                      {done && <DrsIcon name="check" size={12} strokeWidth={2} color={palette.signal} />}
+                        done && {
+                          backgroundColor: palette.signalFaint,
+                          borderColor: palette.signal,
+                        },
+                        cur && {
+                          backgroundColor: palette.accentWash,
+                          borderColor: palette.accent,
+                        },
+                      ]}
+                    >
+                      {done && (
+                        <DrsIcon
+                          name="check"
+                          size={12}
+                          strokeWidth={2}
+                          color={palette.signal}
+                        />
+                      )}
                       {cur && <View style={styles.stepCur} />}
                     </View>
                     <DrsText
                       role="caption"
-                      color={cur ? palette.textPrimary : done ? palette.textSecondary : palette.textMuted}>
+                      color={
+                        cur
+                          ? palette.textPrimary
+                          : done
+                          ? palette.textSecondary
+                          : palette.textMuted
+                      }
+                    >
                       {label}
                     </DrsText>
                   </View>
                   {i < STEPS.length - 1 && (
-                    <View style={[styles.stepLine, { backgroundColor: done ? palette.signalDim : palette.panelBorder }]} />
+                    <View
+                      style={[
+                        styles.stepLine,
+                        {
+                          backgroundColor: done
+                            ? palette.signalDim
+                            : palette.panelBorder,
+                        },
+                      ]}
+                    />
                   )}
                 </React.Fragment>
               );
@@ -163,6 +239,10 @@ function ConnectingCard({ session, onClose }: { session: SessionSnapshot; onClos
 // ------------------------------------------------------------------------------------------------
 
 type Rect4 = { x: number; y: number; w: number; h: number };
+
+// HID usages the Android host turns into navigation (platform/android/android_input_injector.cpp):
+// Escape -> Back, Home -> Home, Application (Menu) -> Recents.
+const NAV = { back: 0x29, home: 0x4a, recents: 0x65 } as const;
 
 const HID = {
   esc: 0x29,
@@ -197,8 +277,16 @@ function LiveSession({
   const remoteW = session.stats?.width ?? 1920;
   const remoteH = session.stats?.height ?? 1080;
   const control = !session.viewOnly;
+  // A portrait remote screen is a phone: it is drawn inside a phone frame with its navigation
+  // keys below, so it is clear where the other phone's edges and system bar are.
+  const phone = remoteH > remoteW;
 
-  const [box, setBox] = useState<LayoutRectangle>({ x: 0, y: 0, width: 1, height: 1 });
+  const [box, setBox] = useState<LayoutRectangle>({
+    x: 0,
+    y: 0,
+    width: 1,
+    height: 1,
+  });
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [cursor, setCursor] = useState({ x: 0.5, y: 0.5 });
@@ -212,17 +300,26 @@ function LiveSession({
 
   const mode = app.settings.inputMode;
   const scaling = app.settings.scaling;
-  const buzz = useCallback(() => app.settings.haptics && Vibration.vibrate(8), [app.settings.haptics]);
+  const buzz = useCallback(
+    () => app.settings.haptics && Vibration.vibrate(8),
+    [app.settings.haptics],
+  );
 
   // ---- toolbar auto-hide (3 s), always shown when the session first goes live ----
   const showToolbar = useCallback(() => {
     setToolbar(true);
-    Animated.timing(fade, { toValue: 1, duration: motion.slow, useNativeDriver: true }).start();
+    Animated.timing(fade, {
+      toValue: 1,
+      duration: motion.slow,
+      useNativeDriver: true,
+    }).start();
     clearTimeout(hideTimer.current);
     hideTimer.current = setTimeout(() => {
-      Animated.timing(fade, { toValue: 0, duration: motion.slow, useNativeDriver: true }).start(() =>
-        setToolbar(false),
-      );
+      Animated.timing(fade, {
+        toValue: 0,
+        duration: motion.slow,
+        useNativeDriver: true,
+      }).start(() => setToolbar(false));
     }, metrics.toolbarHideDelayMs);
   }, [fade]);
   useEffect(() => {
@@ -231,17 +328,29 @@ function LiveSession({
   }, [showToolbar]);
 
   // ---- where the remote screen sits on the phone ----
+  // A phone leaves room for its frame, and below it for the navigation keys.
+  const chrome = phone
+    ? {
+        side: metrics.deviceBezel + space.lg,
+        top: insets.top + metrics.deviceBezel + space.lg,
+        bottom:
+          insets.bottom +
+          metrics.deviceBezel +
+          metrics.deviceNavHeight +
+          space.md,
+      }
+    : { side: 0, top: 0, bottom: 0 };
   const base = useMemo<Rect4>(() => {
-    const W = box.width;
-    const H = box.height;
+    const W = box.width - 2 * chrome.side;
+    const H = box.height - chrome.top - chrome.bottom;
     if (scaling === 'stretch') {
-      return { x: 0, y: 0, w: W, h: H };
+      return { x: chrome.side, y: chrome.top, w: W, h: H };
     }
     const s = scaling === 'actual' ? 1 : Math.min(W / remoteW, H / remoteH);
     const w = remoteW * s;
     const h = remoteH * s;
-    return { x: (W - w) / 2, y: (H - h) / 2, w, h };
-  }, [box, scaling, remoteW, remoteH]);
+    return { x: chrome.side + (W - w) / 2, y: chrome.top + (H - h) / 2, w, h };
+  }, [box, scaling, remoteW, remoteH, chrome.side, chrome.top, chrome.bottom]);
 
   const clampPan = useCallback(
     (p: { x: number; y: number }, z: number) => {
@@ -249,7 +358,10 @@ function LiveSession({
       const h = base.h * z;
       const maxX = Math.max(0, (w - box.width) / 2);
       const maxY = Math.max(0, (h - box.height) / 2);
-      return { x: Math.max(-maxX, Math.min(maxX, p.x)), y: Math.max(-maxY, Math.min(maxY, p.y)) };
+      return {
+        x: Math.max(-maxX, Math.min(maxX, p.x)),
+        y: Math.max(-maxY, Math.min(maxY, p.y)),
+      };
     },
     [base, box],
   );
@@ -257,8 +369,11 @@ function LiveSession({
   const view: Rect4 = useMemo(() => {
     const w = base.w * zoom;
     const h = base.h * zoom;
-    return { x: box.width / 2 - w / 2 + pan.x, y: box.height / 2 - h / 2 + pan.y, w, h };
-  }, [base, zoom, pan, box]);
+    // Zoom about the centre of the fitted screen, which for a phone is not the window's centre.
+    const cx = base.x + base.w / 2;
+    const cy = base.y + base.h / 2;
+    return { x: cx - w / 2 + pan.x, y: cy - h / 2 + pan.y, w, h };
+  }, [base, zoom, pan]);
 
   const toRemote = useCallback(
     (px: number, py: number) => ({
@@ -304,8 +419,28 @@ function LiveSession({
   }).current;
 
   // Latest values for the responder, which is created once.
-  const live = useRef({ mode, cursor, view, zoom, pan, toRemote, clampPan, control, buzz });
-  live.current = { mode, cursor, view, zoom, pan, toRemote, clampPan, control, buzz };
+  const live = useRef({
+    mode,
+    cursor,
+    view,
+    zoom,
+    pan,
+    toRemote,
+    clampPan,
+    control,
+    buzz,
+  });
+  live.current = {
+    mode,
+    cursor,
+    view,
+    zoom,
+    pan,
+    toRemote,
+    clampPan,
+    control,
+    buzz,
+  };
 
   const responder = useMemo(
     () =>
@@ -346,7 +481,10 @@ function LiveSession({
             g.maxFingers = Math.max(g.maxFingers, t.length);
             const [a, b] = t;
             const dist = Math.hypot(a.pageX - b.pageX, a.pageY - b.pageY);
-            const mid = { x: (a.pageX + b.pageX) / 2, y: (a.pageY + b.pageY) / 2 };
+            const mid = {
+              x: (a.pageX + b.pageX) / 2,
+              y: (a.pageY + b.pageY) / 2,
+            };
             if (g.fingers < 2) {
               g.fingers = 2;
               g.pinchDist = dist;
@@ -355,12 +493,23 @@ function LiveSession({
               g.panStart = L.pan;
               return;
             }
-            const z = Math.max(1, Math.min(5, (g.pinchZoom * dist) / g.pinchDist));
+            const z = Math.max(
+              1,
+              Math.min(5, (g.pinchZoom * dist) / g.pinchDist),
+            );
             const dz = Math.abs(dist - g.pinchDist);
             g.moved += 1;
             if (dz > 12 || L.zoom > 1) {
               setZoom(z);
-              setPan(L.clampPan({ x: g.panStart.x + (mid.x - g.mid.x), y: g.panStart.y + (mid.y - g.mid.y) }, z));
+              setPan(
+                L.clampPan(
+                  {
+                    x: g.panStart.x + (mid.x - g.mid.x),
+                    y: g.panStart.y + (mid.y - g.mid.y),
+                  },
+                  z,
+                ),
+              );
             } else if (L.control) {
               // Two fingers together, not pinching, at 1x: scroll the remote machine.
               const dy = mid.y - g.mid.y;
@@ -388,8 +537,14 @@ function LiveSession({
             // Relative movement, a little accelerated, scaled to the visible part of the screen.
             const speed = 1 + Math.min(1.5, Math.hypot(dx, dy) / 25);
             setCursor(prev => {
-              const nx = Math.max(0, Math.min(1, prev.x + (dx * speed) / L.view.w));
-              const ny = Math.max(0, Math.min(1, prev.y + (dy * speed) / L.view.h));
+              const nx = Math.max(
+                0,
+                Math.min(1, prev.x + (dx * speed) / L.view.w),
+              );
+              const ny = Math.max(
+                0,
+                Math.min(1, prev.y + (dy * speed) / L.view.h),
+              );
               core.pointerMove(id, nx, ny);
               return { x: nx, y: ny };
             });
@@ -429,15 +584,49 @@ function LiveSession({
   );
 
   const stats = session.stats;
-  const cursorPx = { x: view.x + cursor.x * view.w, y: view.y + cursor.y * view.h };
+  // Rounded corners of a modern phone screen, in proportion to its drawn width.
+  const screenRadius = phone ? Math.min(28, view.w * 0.08) : 0;
+  const cursorPx = {
+    x: view.x + cursor.x * view.w,
+    y: view.y + cursor.y * view.h,
+  };
 
   return (
     <View style={styles.live}>
       <View
         style={StyleSheet.absoluteFill}
         onLayout={e => setBox(e.nativeEvent.layout)}
-        {...responder.panHandlers}>
-        <View style={{ position: 'absolute', left: view.x, top: view.y, width: view.w, height: view.h }}>
+        {...responder.panHandlers}
+      >
+        {phone && (
+          <View
+            pointerEvents="none"
+            style={[
+              styles.bezel,
+              {
+                left: view.x - metrics.deviceBezel,
+                top: view.y - metrics.deviceBezel,
+                width: view.w + 2 * metrics.deviceBezel,
+                height: view.h + 2 * metrics.deviceBezel,
+                borderRadius: screenRadius + metrics.deviceBezel,
+              },
+            ]}
+          >
+            <View style={styles.camera} />
+          </View>
+        )}
+        <View
+          style={[
+            {
+              position: 'absolute',
+              left: view.x,
+              top: view.y,
+              width: view.w,
+              height: view.h,
+            },
+            phone && { borderRadius: screenRadius, overflow: 'hidden' },
+          ]}
+        >
           {app.isPreview ? (
             <PreviewDesktop />
           ) : (
@@ -445,7 +634,13 @@ function LiveSession({
           )}
         </View>
         {control && mode === 'trackpad' && (
-          <View pointerEvents="none" style={[styles.cursor, { left: cursorPx.x - 2, top: cursorPx.y - 2 }]}>
+          <View
+            pointerEvents="none"
+            style={[
+              styles.cursor,
+              { left: cursorPx.x - 2, top: cursorPx.y - 2 },
+            ]}
+          >
             <Svg width={22} height={26} viewBox="0 0 22 26">
               <CursorGlyph dragging={dragging} />
             </Svg>
@@ -453,9 +648,50 @@ function LiveSession({
         )}
       </View>
 
+      {/* The remote phone's navigation keys, under its frame. Outside the gesture surface so a
+          press here is a key, never a tap on the remote screen. */}
+      {phone && control && (
+        <View style={[styles.navBar, { bottom: insets.bottom + space.sm }]}>
+          <NavKey label="Back" onPress={() => pressKey(NAV.back)}>
+            <Path
+              d="M15 5 L7 12 L15 19 Z"
+              fill="none"
+              stroke={palette.textPrimary}
+              strokeWidth={1.8}
+              strokeLinejoin="round"
+            />
+          </NavKey>
+          <NavKey label="Home" onPress={() => pressKey(NAV.home)}>
+            <Circle
+              cx={12}
+              cy={12}
+              r={6.5}
+              fill="none"
+              stroke={palette.textPrimary}
+              strokeWidth={1.8}
+            />
+          </NavKey>
+          <NavKey label="Recent apps" onPress={() => pressKey(NAV.recents)}>
+            <Rect
+              x={6}
+              y={6}
+              width={12}
+              height={12}
+              rx={2}
+              fill="none"
+              stroke={palette.textPrimary}
+              strokeWidth={1.8}
+            />
+          </NavKey>
+        </View>
+      )}
+
       {/* Mini-map while zoomed: where the phone's window sits on the remote screen. */}
       {zoom > 1.05 && (
-        <View pointerEvents="none" style={[styles.minimap, { top: insets.top + 76 }]}>
+        <View
+          pointerEvents="none"
+          style={[styles.minimap, { top: insets.top + 76 }]}
+        >
           <View
             style={[
               styles.minimapView,
@@ -468,24 +704,44 @@ function LiveSession({
             ]}
           />
           <View
-            style={[styles.minimapCursor, { left: `${cursor.x * 100}%`, top: `${cursor.y * 100}%` }]}
+            style={[
+              styles.minimapCursor,
+              { left: `${cursor.x * 100}%`, top: `${cursor.y * 100}%` },
+            ]}
           />
         </View>
       )}
 
       {/* The floating toolbar. */}
       {toolbar && (
-        <Animated.View style={[styles.toolbar, { top: insets.top + space.md, opacity: fade }]}>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.toolbarRow}>
+        <Animated.View
+          style={[
+            styles.toolbar,
+            { top: insets.top + space.md, opacity: fade },
+          ]}
+        >
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.toolbarRow}
+          >
             <ToolButton icon="back" label="Home" onPress={onHome} />
             <View style={styles.vhair} />
-            <StatusDot state="online" label={STATE_TEXT.connected} showLabel={false} />
+            <StatusDot
+              state="online"
+              label={STATE_TEXT.connected}
+              showLabel={false}
+            />
             <DrsText role="mono" color={palette.signal}>
-              {/^\d{10}$/.test(session.target) ? groupAddress(session.target) : session.target}
+              {/^\d{10}$/.test(session.target)
+                ? groupAddress(session.target)
+                : session.target}
             </DrsText>
             {app.settings.showStatistics && stats && (
               <DrsText role="mono" color={palette.textSecondary}>
-                {`${stats.roundTripMs} ms · ${stats.fps} fps · ${(stats.bitrateKbps / 1000).toFixed(1)} Mbps`}
+                {`${stats.roundTripMs} ms · ${stats.fps} fps · ${(
+                  stats.bitrateKbps / 1000
+                ).toFixed(1)} Mbps`}
               </DrsText>
             )}
             <View style={styles.vhair} />
@@ -504,9 +760,14 @@ function LiveSession({
             <SegmentedSwitch
               compact
               titles={['Fit', '1:1', 'Stretch']}
-              index={(['fit', 'actual', 'stretch'] as Scaling[]).indexOf(scaling)}
+              index={(['fit', 'actual', 'stretch'] as Scaling[]).indexOf(
+                scaling,
+              )}
               onSelect={i => {
-                app.setSetting('scaling', (['fit', 'actual', 'stretch'] as Scaling[])[i]);
+                app.setSetting(
+                  'scaling',
+                  (['fit', 'actual', 'stretch'] as Scaling[])[i],
+                );
                 setZoom(1);
                 setPan({ x: 0, y: 0 });
                 showToolbar();
@@ -551,7 +812,9 @@ function LiveSession({
       {/* The keyboard drawer: sticky modifiers, the keys a phone keyboard lacks, and a hidden
           input that carries ordinary typing to the remote machine. */}
       {keyboard && control && (
-        <View style={[styles.keys, { paddingBottom: insets.bottom + space.sm }]}>
+        <View
+          style={[styles.keys, { paddingBottom: insets.bottom + space.sm }]}
+        >
           <TextInput
             ref={textInput}
             style={styles.hiddenInput}
@@ -560,14 +823,24 @@ function LiveSession({
             autoCapitalize="none"
             submitBehavior="submit"
             onChangeText={t => t && core.typeText(id, t)}
-            onKeyPress={e => e.nativeEvent.key === 'Backspace' && pressKey(HID.backspace)}
+            onKeyPress={e =>
+              e.nativeEvent.key === 'Backspace' && pressKey(HID.backspace)
+            }
             onSubmitEditing={() => pressKey(HID.enter)}
           />
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.keyRow}>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.keyRow}
+          >
             {(['ctrl', 'alt', 'shift', 'meta'] as Mod[]).map(m => (
               <Key
                 key={m}
-                label={{ ctrl: 'Ctrl', alt: 'Alt', shift: 'Shift', meta: 'Win / ⌘' }[m]}
+                label={
+                  { ctrl: 'Ctrl', alt: 'Alt', shift: 'Shift', meta: 'Win / ⌘' }[
+                    m
+                  ]
+                }
                 active={mods.has(m)}
                 onPress={() =>
                   setMods(prev => {
@@ -594,14 +867,50 @@ function LiveSession({
               }}
             />
           </ScrollView>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.keyRow}>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.keyRow}
+          >
             {Array.from({ length: 12 }, (_, i) => (
-              <Key key={i} label={`F${i + 1}`} onPress={() => pressKey(HID.f1 + i)} />
+              <Key
+                key={i}
+                label={`F${i + 1}`}
+                onPress={() => pressKey(HID.f1 + i)}
+              />
             ))}
           </ScrollView>
         </View>
       )}
     </View>
+  );
+}
+
+// One of the remote phone's navigation keys: Android's triangle, circle and square.
+function NavKey({
+  label,
+  onPress,
+  children,
+}: {
+  label: string;
+  onPress: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      hitSlop={6}
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.navKey,
+        pressed && { backgroundColor: palette.deviceNavKey },
+      ]}
+    >
+      <Svg width={24} height={24} viewBox="0 0 24 24">
+        {children}
+      </Svg>
+    </Pressable>
   );
 }
 
@@ -641,10 +950,18 @@ function ToolButton({
       hitSlop={6}
       style={({ pressed }) => [
         styles.toolBtn,
-        active && { backgroundColor: palette.accentWash, borderColor: palette.accentGlow },
+        active && {
+          backgroundColor: palette.accentWash,
+          borderColor: palette.accentGlow,
+        },
         pressed && { backgroundColor: palette.raised },
-      ]}>
-      <DrsIcon name={icon} size={20} color={active ? palette.accent : palette.textPrimary} />
+      ]}
+    >
+      <DrsIcon
+        name={icon}
+        size={20}
+        color={active ? palette.accent : palette.textPrimary}
+      />
     </Pressable>
   );
 }
@@ -668,11 +985,18 @@ function Key({
       onPress={onPress}
       style={({ pressed }) => [
         styles.key,
-        active && { backgroundColor: palette.accentWash, borderColor: palette.accentGlow },
+        active && {
+          backgroundColor: palette.accentWash,
+          borderColor: palette.accentGlow,
+        },
         accent && { borderColor: palette.accent },
         pressed && { backgroundColor: palette.pressed },
-      ]}>
-      <DrsText role="mono" color={active || accent ? palette.accent : palette.textPrimary}>
+      ]}
+    >
+      <DrsText
+        role="mono"
+        color={active || accent ? palette.accent : palette.textPrimary}
+      >
         {label}
       </DrsText>
     </Pressable>
@@ -684,7 +1008,12 @@ function Key({
 function PreviewDesktop() {
   return (
     <View style={StyleSheet.absoluteFill}>
-      <Svg width="100%" height="100%" viewBox="0 0 160 90" preserveAspectRatio="none">
+      <Svg
+        width="100%"
+        height="100%"
+        viewBox="0 0 160 90"
+        preserveAspectRatio="none"
+      >
         <Defs>
           <LinearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
             <Stop offset="0" stopColor={tiles.navy.from} />
@@ -692,17 +1021,75 @@ function PreviewDesktop() {
           </LinearGradient>
         </Defs>
         <Rect width="160" height="90" fill="url(#wall)" />
-        <Rect x="24" y="14" width="80" height="50" rx="2" fill={palette.canvas} stroke={palette.panelBorder} strokeWidth="0.4" />
-        <Rect x="24" y="14" width="80" height="6" rx="2" fill={palette.chrome} />
+        <Rect
+          x="24"
+          y="14"
+          width="80"
+          height="50"
+          rx="2"
+          fill={palette.canvas}
+          stroke={palette.panelBorder}
+          strokeWidth="0.4"
+        />
+        <Rect
+          x="24"
+          y="14"
+          width="80"
+          height="6"
+          rx="2"
+          fill={palette.chrome}
+        />
         <Circle cx="28" cy="17" r="1" fill={palette.statusError} />
         <Circle cx="31.5" cy="17" r="1" fill={palette.statusAway} />
         <Circle cx="35" cy="17" r="1" fill={palette.statusOnline} />
-        <Rect x="30" y="26" width="40" height="3" rx="1" fill={palette.hairline} />
-        <Rect x="30" y="32" width="64" height="2" rx="1" fill={palette.hairline} />
-        <Rect x="30" y="36" width="56" height="2" rx="1" fill={palette.hairline} />
-        <Rect x="30" y="44" width="22" height="6" rx="1" fill={palette.accent} />
-        <Rect x="0" y="84" width="160" height="6" fill={palette.chrome} opacity="0.92" />
-        <Rect x="72" y="85.5" width="16" height="3" rx="1" fill={palette.raised} />
+        <Rect
+          x="30"
+          y="26"
+          width="40"
+          height="3"
+          rx="1"
+          fill={palette.hairline}
+        />
+        <Rect
+          x="30"
+          y="32"
+          width="64"
+          height="2"
+          rx="1"
+          fill={palette.hairline}
+        />
+        <Rect
+          x="30"
+          y="36"
+          width="56"
+          height="2"
+          rx="1"
+          fill={palette.hairline}
+        />
+        <Rect
+          x="30"
+          y="44"
+          width="22"
+          height="6"
+          rx="1"
+          fill={palette.accent}
+        />
+        <Rect
+          x="0"
+          y="84"
+          width="160"
+          height="6"
+          fill={palette.chrome}
+          opacity="0.92"
+        />
+        <Rect
+          x="72"
+          y="85.5"
+          width="16"
+          height="3"
+          rx="1"
+          fill={palette.raised}
+        />
       </Svg>
       <View style={styles.previewTag}>
         <DrsText role="eyebrow" color={palette.statusAway}>
@@ -714,8 +1101,44 @@ function PreviewDesktop() {
 }
 
 const styles = StyleSheet.create({
+  bezel: {
+    position: 'absolute',
+    backgroundColor: palette.deviceBezel,
+    borderWidth: 1,
+    borderColor: palette.deviceEdge,
+  },
+  // The front camera, centred in the top bezel.
+  camera: {
+    position: 'absolute',
+    top: metrics.deviceBezel / 2 - 3,
+    alignSelf: 'center',
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: palette.deviceEdge,
+  },
+  navBar: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    height: metrics.deviceNavHeight,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-evenly',
+  },
+  navKey: {
+    width: metrics.minHitTarget,
+    height: metrics.minHitTarget,
+    borderRadius: metrics.minHitTarget / 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   connectWrap: { flex: 1, padding: space.gutter, justifyContent: 'center' },
-  connectCard: { padding: metrics.heroPadding, gap: space.lg, alignItems: 'center' },
+  connectCard: {
+    padding: metrics.heroPadding,
+    gap: space.lg,
+    alignItems: 'center',
+  },
   center: { textAlign: 'center' },
   who: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   fingerprint: {
@@ -739,7 +1162,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  stepCur: { width: 8, height: 8, borderRadius: 4, backgroundColor: palette.accent },
+  stepCur: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: palette.accent,
+  },
   stepLine: { width: 16, height: 1, marginTop: 10, marginHorizontal: space.xs },
 
   live: { flex: 1, backgroundColor: palette.chrome },
@@ -754,7 +1182,12 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: palette.panelBorder,
   },
-  toolbarRow: { alignItems: 'center', gap: space.md, padding: space.sm, paddingHorizontal: space.md },
+  toolbarRow: {
+    alignItems: 'center',
+    gap: space.md,
+    padding: space.sm,
+    paddingHorizontal: space.md,
+  },
   vhair: { width: 1, height: 32, backgroundColor: palette.hairline },
   toolBtn: {
     width: 44,
@@ -777,7 +1210,12 @@ const styles = StyleSheet.create({
     backgroundColor: palette.scrim,
     overflow: 'hidden',
   },
-  minimapView: { position: 'absolute', borderWidth: 1.5, borderColor: palette.signal, backgroundColor: palette.signalFaint },
+  minimapView: {
+    position: 'absolute',
+    borderWidth: 1.5,
+    borderColor: palette.signal,
+    backgroundColor: palette.signalFaint,
+  },
   minimapCursor: {
     position: 'absolute',
     width: 5,

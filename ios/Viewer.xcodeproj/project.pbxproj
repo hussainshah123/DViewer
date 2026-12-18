@@ -3,37 +3,51 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 54;
+	objectVersion = 60;
 	objects = {
 
 /* Begin PBXBuildFile section */
+		05D87D5DAA8538EC79BB5AFD /* work_sans_semibold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 50B9E84FE688643EF848025A /* work_sans_semibold.ttf */; };
+		0E3DC184ED1A746FB7ACEDF5 /* work_sans_medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 70D779D87CB98BF598C6BE42 /* work_sans_medium.ttf */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
+		17CA21E30A8FFCB9D0FC1E35 /* ReactNativeHeaders in Frameworks */ = {isa = PBXBuildFile; productRef = 920F69A9DF98D37C8308D020 /* ReactNativeHeaders */; };
+		2BCA20D21E34EB01955D5BA5 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 184606F4FD62B4F23B1870C9 /* QuartzCore.framework */; };
+		3F1E298E4A2D7CA403A328B5 /* ReactCodegen in Frameworks */ = {isa = PBXBuildFile; productRef = 947DD5EF3BE079FB7F5AFF87 /* ReactCodegen */; };
+		42D36E8E8E35EA6AA7BD37A4 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D859AA098F65E95D6E0C5AB2 /* CoreGraphics.framework */; };
+		50A8621D202A6CFB97E2C1B5 /* ReactAppDependencyProvider in Frameworks */ = {isa = PBXBuildFile; productRef = F3857EDDA38AFC0011322D6D /* ReactAppDependencyProvider */; };
+		69A7AB74931112BD2779B631 /* ReactNativeDependenciesHeaders in Frameworks */ = {isa = PBXBuildFile; productRef = 8332BE36B9C49BD2E49347C1 /* ReactNativeDependenciesHeaders */; };
+		71152D56367ED6A3A0A35D93 /* DrsVideoViewManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = 26983B5AB03A55C081450C85 /* DrsVideoViewManager.mm */; };
+		75C50E7CC6D82D1775041768 /* DrsCore.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 92C1747E5FD7F28122CC2CAE /* DrsCore.xcframework */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		761780EF2CA45674006654EF /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EE2CA45674006654EF /* SceneDelegate.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
-		94F7C9B714A718310DA6BE9C /* ReactHeaders in Frameworks */ = {isa = PBXBuildFile; productRef = 512EBECF5434FD7A6AF7C967 /* ReactHeaders */;};
-		17CA21E30A8FFCB9D0FC1E35 /* ReactNativeHeaders in Frameworks */ = {isa = PBXBuildFile; productRef = 920F69A9DF98D37C8308D020 /* ReactNativeHeaders */;};
-		69A7AB74931112BD2779B631 /* ReactNativeDependenciesHeaders in Frameworks */ = {isa = PBXBuildFile; productRef = 8332BE36B9C49BD2E49347C1 /* ReactNativeDependenciesHeaders */;};
-		D6BD17EA9023C9F39246B71F /* Autolinked in Frameworks */ = {isa = PBXBuildFile; productRef = 3AFDEFB917B01458307FDE0A /* Autolinked */;};
-		3F1E298E4A2D7CA403A328B5 /* ReactCodegen in Frameworks */ = {isa = PBXBuildFile; productRef = 947DD5EF3BE079FB7F5AFF87 /* ReactCodegen */;};
-		50A8621D202A6CFB97E2C1B5 /* ReactAppDependencyProvider in Frameworks */ = {isa = PBXBuildFile; productRef = F3857EDDA38AFC0011322D6D /* ReactAppDependencyProvider */;};
+		8874F41A94FDC21650A84F64 /* work_sans_bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8742B5003A44751557045815 /* work_sans_bold.ttf */; };
+		94F7C9B714A718310DA6BE9C /* ReactHeaders in Frameworks */ = {isa = PBXBuildFile; productRef = 512EBECF5434FD7A6AF7C967 /* ReactHeaders */; };
+		AA5C13CE25E26D1CE4E58626 /* cacert.pem in Resources */ = {isa = PBXBuildFile; fileRef = 04C66B21798706CE634A3BF2 /* cacert.pem */; };
+		D6BD17EA9023C9F39246B71F /* Autolinked in Frameworks */ = {isa = PBXBuildFile; productRef = 3AFDEFB917B01458307FDE0A /* Autolinked */; };
+		ED677C3A939A5BB5A064F726 /* work_sans_regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = CFA8ED7C06B383B717DBDF2D /* work_sans_regular.ttf */; };
+		F771677308A25363B5009DD8 /* DrsCoreModule.mm in Sources */ = {isa = PBXBuildFile; fileRef = 399BCF663226AA346C28B280 /* DrsCoreModule.mm */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		04C66B21798706CE634A3BF2 /* cacert.pem */ = {isa = PBXFileReference; includeInIndex = 1; path = Viewer/cacert.pem; sourceTree = SOURCE_ROOT; };
+		074F3370C5D61C114F081477 /* ReactNativeSPM.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = ReactNativeSPM.xcconfig; path = ReactNativeSPM/ReactNativeSPM.xcconfig; sourceTree = SOURCE_ROOT; };
 		13B07F961A680F5B00A75B9A /* Viewer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Viewer.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = Viewer/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = Viewer/Info.plist; sourceTree = "<group>"; };
 		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = Viewer/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		184606F4FD62B4F23B1870C9 /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/QuartzCore.framework; sourceTree = DEVELOPER_DIR; };
+		26983B5AB03A55C081450C85 /* DrsVideoViewManager.mm */ = {isa = PBXFileReference; includeInIndex = 1; path = DrsVideoViewManager.mm; sourceTree = "<group>"; };
+		399BCF663226AA346C28B280 /* DrsCoreModule.mm */ = {isa = PBXFileReference; includeInIndex = 1; path = DrsCoreModule.mm; sourceTree = "<group>"; };
+		50B9E84FE688643EF848025A /* work_sans_semibold.ttf */ = {isa = PBXFileReference; includeInIndex = 1; path = work_sans_semibold.ttf; sourceTree = "<group>"; };
+		70D779D87CB98BF598C6BE42 /* work_sans_medium.ttf */ = {isa = PBXFileReference; includeInIndex = 1; path = work_sans_medium.ttf; sourceTree = "<group>"; };
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = Viewer/AppDelegate.swift; sourceTree = "<group>"; };
 		761780EE2CA45674006654EF /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SceneDelegate.swift; path = Viewer/SceneDelegate.swift; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = Viewer/LaunchScreen.storyboard; sourceTree = "<group>"; };
-		074F3370C5D61C114F081477 /* ReactNativeSPM.xcconfig */ = {
-			isa = PBXFileReference;
-			lastKnownFileType = text.xcconfig;
-			name = ReactNativeSPM.xcconfig;
-			path = ReactNativeSPM/ReactNativeSPM.xcconfig;
-			sourceTree = SOURCE_ROOT;
-		};
+		8742B5003A44751557045815 /* work_sans_bold.ttf */ = {isa = PBXFileReference; includeInIndex = 1; path = work_sans_bold.ttf; sourceTree = "<group>"; };
+		92C1747E5FD7F28122CC2CAE /* DrsCore.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = wrapper.xcframework; name = DrsCore.xcframework; path = Frameworks/DrsCore.xcframework; sourceTree = SOURCE_ROOT; };
+		CFA8ED7C06B383B717DBDF2D /* work_sans_regular.ttf */ = {isa = PBXFileReference; includeInIndex = 1; path = work_sans_regular.ttf; sourceTree = "<group>"; };
+		D859AA098F65E95D6E0C5AB2 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/CoreGraphics.framework; sourceTree = DEVELOPER_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -47,6 +61,9 @@
 				D6BD17EA9023C9F39246B71F /* Autolinked in Frameworks */,
 				3F1E298E4A2D7CA403A328B5 /* ReactCodegen in Frameworks */,
 				50A8621D202A6CFB97E2C1B5 /* ReactAppDependencyProvider in Frameworks */,
+				75C50E7CC6D82D1775041768 /* DrsCore.xcframework in Frameworks */,
+				2BCA20D21E34EB01955D5BA5 /* QuartzCore.framework in Frameworks */,
+				42D36E8E8E35EA6AA7BD37A4 /* CoreGraphics.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -62,6 +79,9 @@
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */,
 				13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */,
+				DA593F9EFF604A4ECD26FA06 /* Drs */,
+				4C4A33C6B8F4AF8532395B75 /* Fonts */,
+				04C66B21798706CE634A3BF2 /* cacert.pem */,
 			);
 			name = Viewer;
 			sourceTree = "<group>";
@@ -69,9 +89,23 @@
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				92C1747E5FD7F28122CC2CAE /* DrsCore.xcframework */,
+				CDBAADC3165A1D7B07751746 /* iOS */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
+		};
+		4C4A33C6B8F4AF8532395B75 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				CFA8ED7C06B383B717DBDF2D /* work_sans_regular.ttf */,
+				70D779D87CB98BF598C6BE42 /* work_sans_medium.ttf */,
+				50B9E84FE688643EF848025A /* work_sans_semibold.ttf */,
+				8742B5003A44751557045815 /* work_sans_bold.ttf */,
+			);
+			name = Fonts;
+			path = Viewer/Fonts;
+			sourceTree = SOURCE_ROOT;
 		};
 		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
 			isa = PBXGroup;
@@ -102,18 +136,29 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		CDBAADC3165A1D7B07751746 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				184606F4FD62B4F23B1870C9 /* QuartzCore.framework */,
+				D859AA098F65E95D6E0C5AB2 /* CoreGraphics.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		DA593F9EFF604A4ECD26FA06 /* Drs */ = {
+			isa = PBXGroup;
+			children = (
+				399BCF663226AA346C28B280 /* DrsCoreModule.mm */,
+				26983B5AB03A55C081450C85 /* DrsVideoViewManager.mm */,
+			);
+			name = Drs;
+			path = Viewer/Drs;
+			sourceTree = SOURCE_ROOT;
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
 		13B07F861A680F5B00A75B9A /* Viewer */ = {
-			packageProductDependencies = (
-				512EBECF5434FD7A6AF7C967 /* ReactHeaders */,
-				920F69A9DF98D37C8308D020 /* ReactNativeHeaders */,
-				8332BE36B9C49BD2E49347C1 /* ReactNativeDependenciesHeaders */,
-				3AFDEFB917B01458307FDE0A /* Autolinked */,
-				947DD5EF3BE079FB7F5AFF87 /* ReactCodegen */,
-				F3857EDDA38AFC0011322D6D /* ReactAppDependencyProvider */,
-			);
 			isa = PBXNativeTarget;
 			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "Viewer" */;
 			buildPhases = (
@@ -129,6 +174,14 @@
 			dependencies = (
 			);
 			name = Viewer;
+			packageProductDependencies = (
+				512EBECF5434FD7A6AF7C967 /* ReactHeaders */,
+				920F69A9DF98D37C8308D020 /* ReactNativeHeaders */,
+				8332BE36B9C49BD2E49347C1 /* ReactNativeDependenciesHeaders */,
+				3AFDEFB917B01458307FDE0A /* Autolinked */,
+				947DD5EF3BE079FB7F5AFF87 /* ReactCodegen */,
+				F3857EDDA38AFC0011322D6D /* ReactAppDependencyProvider */,
+			);
 			productName = Viewer;
 			productReference = 13B07F961A680F5B00A75B9A /* Viewer.app */;
 			productType = "com.apple.product-type.application";
@@ -137,11 +190,6 @@
 
 /* Begin PBXProject section */
 		83CBB9F71A601CBA00E9B192 /* Project object */ = {
-			packageReferences = (
-				27BDE9D743CB351F53154525 /* XCLocalSwiftPackageReference "build/xcframeworks" */,
-				C2FECF1430FDAAE3BF355839 /* XCLocalSwiftPackageReference "build/generated/autolinking" */,
-				A700952B9A737913514EB28F /* XCLocalSwiftPackageReference "build/generated/ios" */,
-			);
 			isa = PBXProject;
 			attributes = {
 				LastUpgradeCheck = 1210;
@@ -160,6 +208,11 @@
 				Base,
 			);
 			mainGroup = 83CBB9F61A601CBA00E9B192;
+			packageReferences = (
+				27BDE9D743CB351F53154525 /* XCLocalSwiftPackageReference "xcframeworks" */,
+				C2FECF1430FDAAE3BF355839 /* XCLocalSwiftPackageReference "autolinking" */,
+				A700952B9A737913514EB28F /* XCLocalSwiftPackageReference "ios" */,
+			);
 			productRefGroup = 83CBBA001A601CBA00E9B192 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -176,6 +229,11 @@
 			files = (
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
+				ED677C3A939A5BB5A064F726 /* work_sans_regular.ttf in Resources */,
+				0E3DC184ED1A746FB7ACEDF5 /* work_sans_medium.ttf in Resources */,
+				05D87D5DAA8538EC79BB5AFD /* work_sans_semibold.ttf in Resources */,
+				8874F41A94FDC21650A84F64 /* work_sans_bold.ttf in Resources */,
+				AA5C13CE25E26D1CE4E58626 /* cacert.pem in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -251,6 +309,8 @@
 			files = (
 				761780ED2CA45674006654EE /* AppDelegate.swift in Sources */,
 				761780EF2CA45674006654EF /* SceneDelegate.swift in Sources */,
+				F771677308A25363B5009DD8 /* DrsCoreModule.mm in Sources */,
+				71152D56367ED6A3A0A35D93 /* DrsVideoViewManager.mm in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -264,6 +324,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4YV5MXTH43;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Viewer/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
@@ -294,6 +355,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4YV5MXTH43;
 				INFOPLIST_FILE = Viewer/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -476,21 +538,54 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
 /* Begin XCLocalSwiftPackageReference section */
-		27BDE9D743CB351F53154525 /* XCLocalSwiftPackageReference "build/xcframeworks" */ = {isa = XCLocalSwiftPackageReference; relativePath = build/xcframeworks;};
-		C2FECF1430FDAAE3BF355839 /* XCLocalSwiftPackageReference "build/generated/autolinking" */ = {isa = XCLocalSwiftPackageReference; relativePath = build/generated/autolinking;};
-		A700952B9A737913514EB28F /* XCLocalSwiftPackageReference "build/generated/ios" */ = {isa = XCLocalSwiftPackageReference; relativePath = build/generated/ios;};
+		27BDE9D743CB351F53154525 /* XCLocalSwiftPackageReference "xcframeworks" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = build/xcframeworks;
+		};
+		A700952B9A737913514EB28F /* XCLocalSwiftPackageReference "ios" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = build/generated/ios;
+		};
+		C2FECF1430FDAAE3BF355839 /* XCLocalSwiftPackageReference "autolinking" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = build/generated/autolinking;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		512EBECF5434FD7A6AF7C967 /* ReactHeaders */ = {isa = XCSwiftPackageProductDependency; package = 27BDE9D743CB351F53154525 /* XCLocalSwiftPackageReference "build/xcframeworks" */; productName = ReactHeaders;};
-		920F69A9DF98D37C8308D020 /* ReactNativeHeaders */ = {isa = XCSwiftPackageProductDependency; package = 27BDE9D743CB351F53154525 /* XCLocalSwiftPackageReference "build/xcframeworks" */; productName = ReactNativeHeaders;};
-		8332BE36B9C49BD2E49347C1 /* ReactNativeDependenciesHeaders */ = {isa = XCSwiftPackageProductDependency; package = 27BDE9D743CB351F53154525 /* XCLocalSwiftPackageReference "build/xcframeworks" */; productName = ReactNativeDependenciesHeaders;};
-		3AFDEFB917B01458307FDE0A /* Autolinked */ = {isa = XCSwiftPackageProductDependency; package = C2FECF1430FDAAE3BF355839 /* XCLocalSwiftPackageReference "build/generated/autolinking" */; productName = Autolinked;};
-		947DD5EF3BE079FB7F5AFF87 /* ReactCodegen */ = {isa = XCSwiftPackageProductDependency; package = A700952B9A737913514EB28F /* XCLocalSwiftPackageReference "build/generated/ios" */; productName = ReactCodegen;};
-		F3857EDDA38AFC0011322D6D /* ReactAppDependencyProvider */ = {isa = XCSwiftPackageProductDependency; package = A700952B9A737913514EB28F /* XCLocalSwiftPackageReference "build/generated/ios" */; productName = ReactAppDependencyProvider;};
+		3AFDEFB917B01458307FDE0A /* Autolinked */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C2FECF1430FDAAE3BF355839 /* XCLocalSwiftPackageReference "autolinking" */;
+			productName = Autolinked;
+		};
+		512EBECF5434FD7A6AF7C967 /* ReactHeaders */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 27BDE9D743CB351F53154525 /* XCLocalSwiftPackageReference "xcframeworks" */;
+			productName = ReactHeaders;
+		};
+		8332BE36B9C49BD2E49347C1 /* ReactNativeDependenciesHeaders */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 27BDE9D743CB351F53154525 /* XCLocalSwiftPackageReference "xcframeworks" */;
+			productName = ReactNativeDependenciesHeaders;
+		};
+		920F69A9DF98D37C8308D020 /* ReactNativeHeaders */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 27BDE9D743CB351F53154525 /* XCLocalSwiftPackageReference "xcframeworks" */;
+			productName = ReactNativeHeaders;
+		};
+		947DD5EF3BE079FB7F5AFF87 /* ReactCodegen */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A700952B9A737913514EB28F /* XCLocalSwiftPackageReference "ios" */;
+			productName = ReactCodegen;
+		};
+		F3857EDDA38AFC0011322D6D /* ReactAppDependencyProvider */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A700952B9A737913514EB28F /* XCLocalSwiftPackageReference "ios" */;
+			productName = ReactAppDependencyProvider;
+		};
 /* End XCSwiftPackageProductDependency section */
-
 	};
 	rootObject = 83CBB9F71A601CBA00E9B192 /* Project object */;
 }

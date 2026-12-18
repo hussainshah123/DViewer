@@ -167,6 +167,11 @@ object HostController {
             control = false
             pointerActive = false
             keyboardActive = false
+            // The session is over, so the screen stops being captured now — not when the core's
+            // capturer gets round to it. The capturer deliberately keeps the projection through a
+            // brief mid-session restart; this is what guarantees that grace never outlives the
+            // session itself.
+            ctx?.let { DrsHostService.stop(it) }
           }
           ctx?.let { DrsHostService.refreshNotification(it) }
         }

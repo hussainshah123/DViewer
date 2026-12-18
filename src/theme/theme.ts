@@ -21,15 +21,17 @@ const ONLINE = '#3DDC84';
 
 export const palette = {
   // Surfaces. Panels are translucent so the backdrop gradient glows through them.
-  chrome: 'rgba(3, 6, 14, 0.72)',
-  canvas: '#03060E',
-  raised: '#0E1A33',
-  pressed: '#16264A',
-  hairline: '#1A2B4D',
-  panelTop: 'rgba(18, 36, 74, 0.78)',
-  panelBottom: 'rgba(6, 12, 28, 0.88)',
-  panelBorder: 'rgba(76, 130, 255, 0.26)',
-  field: 'rgba(2, 6, 16, 0.85)',
+  // Lean: flat, opaque surfaces one step apart; borders are barely-there white hairlines.
+  chrome: 'rgba(7, 9, 14, 0.85)',
+  canvas: '#07090E',
+  surface: 'rgba(14, 18, 26, 0.5)',
+  raised: '#151A24',
+  pressed: '#1C2230',
+  hairline: 'rgba(255, 255, 255, 0.06)',
+  panelTop: 'rgba(14, 18, 26, 0.5)',
+  panelBottom: 'rgba(14, 18, 26, 0.5)',
+  panelBorder: 'rgba(255, 255, 255, 0.07)',
+  field: '#090C12',
 
   // Bright blue means "you act here". Never body text.
   accent: ACCENT,
@@ -69,6 +71,11 @@ export const palette = {
   statusErrorWash: rgba('#F2545B', 0.1),
 
   scrim: rgba('#00030A', 0.78),
+
+  // The phone frame drawn around a remote phone's screen.
+  deviceBezel: '#101319',
+  deviceEdge: rgba('#FFFFFF', 0.16),
+  deviceNavKey: rgba('#FFFFFF', 0.06),
   transparent: 'transparent',
 } as const;
 
@@ -170,6 +177,9 @@ export const metrics = {
   radarTilt: 0.56,
   toolbarOpacity: 0.95,
   toolbarHideDelayMs: 3000,
+  // A remote phone is shown inside a frame: bezel thickness, and the Back/Home/Recents bar below.
+  deviceBezel: 10,
+  deviceNavHeight: 56,
 } as const;
 
 export const tiles = {

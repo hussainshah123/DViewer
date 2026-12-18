@@ -25,6 +25,16 @@ class DrsModule(private val ctx: ReactApplicationContext) : ReactContextBaseJava
   override fun initialize() {
     super.initialize()
     DrsNative.appContext = ctx.applicationContext
+    // The person left sharing on, but the listener is gone (the app was force-stopped, or Android
+    // killed the service and never restarted it). Opening the app brings it back, exactly as a
+    // reboot does through BootReceiver; every request still waits for ConsentActivity.
+    if (HostController.enabled(ctx) && DrsHostService.running == null) {
+      try {
+        DrsHostService.startListening(ctx)
+      } catch (_: Exception) {
+        // Not allowed to start a foreground service right now; the switch in the app still can.
+      }
+    }
     HostController.listener = { json ->
       if (ctx.hasActiveReactInstance()) {
         val ev = Arguments.createMap().apply {

@@ -89,7 +89,7 @@ export function AddressField({
           onFocus={() => setFocus(true)}
           onBlur={() => setFocus(false)}
           onSubmitEditing={submit}
-          placeholder="Enter partner ID or remote address…"
+          placeholder="Partner ID or address"
           placeholderTextColor={palette.textMuted}
           keyboardType="default"
           inputMode="text"

@@ -1,0 +1,4 @@
+module DrsCore {
+    header "drs_ios.h"
+    export *
+}

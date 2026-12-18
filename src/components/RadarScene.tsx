@@ -43,26 +43,31 @@ export function RadarScene({
   width,
   height,
   active,
+  backdrop = false,
 }: {
   width: number;
   height: number;
   active: boolean;
+  // Full-screen background: drawn face-on (no tilt) and sized to the screen, not a panel.
+  backdrop?: boolean;
 }) {
   const reduced = useReducedMotion();
   const animate = !reduced;
   // Idle (nothing listening) runs at half speed so the panel never looks busier than the app is.
+  // The background radar always shows its lit colours; only the speed says whether it's listening.
+  const lit = active || backdrop;
   const pace = active ? 1 : 2;
 
   // Same sizing rule as the desktop, with a wider share of the width on a narrow phone panel.
   const share = width < 520 ? 0.82 : 0.6;
-  const D = Math.max(
-    160,
-    Math.min(share * width, (height - 32) / (TILT + 0.1), 640),
-  );
+  const tilt = backdrop ? 1 : TILT;
+  const D = backdrop
+    ? Math.min(0.78 * width, 0.8 * height)
+    : Math.max(160, Math.min(share * width, (height - 32) / (TILT + 0.1), 640));
   const R = D / 2;
-  const ring = active ? palette.signal : palette.textMuted;
-  const warm = active ? palette.accent : palette.textDisabled;
-  const glyph = active ? palette.signalBright : palette.textMuted;
+  const ring = lit ? palette.signal : palette.textMuted;
+  const warm = lit ? palette.accent : palette.textDisabled;
+  const glyph = lit ? palette.signalBright : palette.textMuted;
 
   const sweep = useRef(new Animated.Value(0)).current;
   const pulseA = useRef(new Animated.Value(0)).current;
@@ -352,7 +357,7 @@ export function RadarScene({
   return (
     <View
       style={{ width, height }}
-      accessible
+      accessible={!backdrop}
       accessibilityLabel={
         active
           ? 'Listening for other machines'
@@ -368,7 +373,7 @@ export function RadarScene({
             height: D,
             left: cx - R,
             top: cy - R,
-            transform: [{ scaleY: TILT }],
+            transform: [{ scaleY: tilt }],
           },
         ]}
       >
@@ -445,7 +450,7 @@ export function RadarScene({
             <Animated.View
               style={[
                 StyleSheet.absoluteFill,
-                { opacity: active ? 1 : 0.5, transform: [{ rotate }] },
+                { opacity: lit ? 1 : 0.5, transform: [{ rotate }] },
               ]}
             >
               <Svg width={D} height={D}>
@@ -460,7 +465,7 @@ export function RadarScene({
       {NODE_DEG.map(deg => {
         const a = toRad(deg);
         const x = cx + R * Math.cos(a);
-        const y = cy + R * TILT * Math.sin(a);
+        const y = cy + R * tilt * Math.sin(a);
         return (
           <View
             key={deg}
@@ -485,7 +490,7 @@ export function RadarScene({
                 borderWidth: 2,
                 borderColor: ring,
                 opacity: 0.85,
-                transform: [{ scaleY: TILT }],
+                transform: [{ scaleY: tilt }],
               }}
             />
             {/* The ping: a bright halo that flares as the sweep edge passes, then fades. */}
@@ -499,16 +504,14 @@ export function RadarScene({
                   height: 1.5 * S,
                   borderRadius: 0.75 * S,
                   borderWidth: 3,
-                  borderColor: active
-                    ? palette.signalBright
-                    : palette.textMuted,
+                  borderColor: lit ? palette.signalBright : palette.textMuted,
                   backgroundColor: rgba(
-                    active ? palette.signal : palette.textMuted,
+                    lit ? palette.signal : palette.textMuted,
                     0.25,
                   ),
                   opacity: ping(deg),
                   transform: [
-                    { scaleY: TILT },
+                    { scaleY: tilt },
                     {
                       scale: ping(deg).interpolate({
                         inputRange: [0, 1],
