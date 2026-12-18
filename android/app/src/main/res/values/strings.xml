@@ -1,3 +1,4 @@
 <resources>
-    <string name="app_name">Viewer</string>
+    <string name="app_name">DViewer</string>
+    <string name="accessibility_description">Lets a computer you have accepted in DViewer tap, swipe and type on this phone while you share its screen. It only acts during a session you allowed, and you can stop it any time from the notification.</string>
 </resources>

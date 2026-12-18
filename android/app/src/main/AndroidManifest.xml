@@ -1,6 +1,20 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Sharing this phone's screen: a foreground service of the mediaProjection type, which keeps a
+         notification up for the whole time the screen is shared. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Listening in the background: a special-use foreground service (it fits no other type — it
+         waits for a remote-support request), restarted after a reboot, exempt from battery
+         optimisation at the person's choice, and able to raise the request screen over other apps. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
 
     <application
       android:name=".MainApplication"
@@ -23,5 +37,48 @@
             <category android:name="android.intent.category.LAUNCHER" />
         </intent-filter>
       </activity>
+      <!-- Shows the system "start recording or casting?" dialog and nothing else. -->
+      <activity
+        android:name=".drs.ProjectionActivity"
+        android:theme="@android:style/Theme.Translucent.NoTitleBar"
+        android:excludeFromRecents="true"
+        android:exported="false" />
+      <service
+        android:name=".drs.DrsHostService"
+        android:foregroundServiceType="mediaProjection|specialUse"
+        android:stopWithTask="false"
+        android:exported="false">
+        <property
+          android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+          android:value="Waits for a remote-support connection request that the user approves on screen" />
+      </service>
+      <!-- Answers a connection request: the only place one is answered. -->
+      <activity
+        android:name=".drs.ConsentActivity"
+        android:theme="@android:style/Theme.Material.NoActionBar"
+        android:launchMode="singleTop"
+        android:excludeFromRecents="true"
+        android:taskAffinity="com.viewer.consent"
+        android:exported="false" />
+      <receiver
+        android:name=".drs.BootReceiver"
+        android:exported="false">
+        <intent-filter>
+          <action android:name="android.intent.action.BOOT_COMPLETED" />
+          <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+        </intent-filter>
+      </receiver>
+      <service
+        android:name=".drs.DrsAccessibilityService"
+        android:label="@string/app_name"
+        android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+        android:exported="false">
+        <intent-filter>
+          <action android:name="android.accessibilityservice.AccessibilityService" />
+        </intent-filter>
+        <meta-data
+          android:name="android.accessibilityservice"
+          android:resource="@xml/drs_accessibility" />
+      </service>
     </application>
 </manifest>

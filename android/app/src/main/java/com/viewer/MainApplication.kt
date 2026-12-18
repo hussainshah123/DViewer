@@ -6,6 +6,7 @@ import com.facebook.react.ReactApplication
 import com.facebook.react.ReactHost
 import com.facebook.react.ReactNativeApplicationEntryPoint.loadReactNative
 import com.facebook.react.defaults.DefaultReactHost.getDefaultReactHost
+import com.facebook.react.common.assets.ReactFontManager
 
 class MainApplication : Application(), ReactApplication {
 
@@ -14,14 +15,16 @@ class MainApplication : Application(), ReactApplication {
       context = applicationContext,
       packageList =
         PackageList(this).packages.apply {
-          // Packages that cannot be autolinked yet can be added manually here, for example:
-          // add(MyReactNativePackage())
+          // The desktop C++ core, viewer half (libdrsviewer.so).
+          add(com.viewer.drs.DrsPackage())
         },
     )
   }
 
   override fun onCreate() {
     super.onCreate()
+    // Work Sans from res/font/work_sans.xml; fontWeight 400/500/600/700 select the bundled faces.
+    ReactFontManager.getInstance().addCustomFont(this, "Work Sans", R.font.work_sans)
     loadReactNative(this)
   }
 }
